@@ -368,8 +368,45 @@ function addExhibit(title, x, z, type) {
     pcBox(0.70, 0.08, 0.34, casing, x, 1.02, z, data);
 
     addKeyboard(x, z, face, 1.05, data, 0xb8bac0);
+    
 
   } else if (type === 'modern') {
+    // OBJEK 5: komputer modern.
+    const casing = material(0x252a33, 0.35);
+    const depth = 0.12;
+
+    // Monitor tipis dengan bezel minimalis.
+    pcBox(1.75, 1.17, depth, casing, x, 2.05, z, data);
+    
+     monitorScreen(
+      data, x, 2.05,
+      z + face * (depth / 2 + 0.025),
+      face, 1.59, 0.99,
+      0x071425, 0x40baff
+    );
+
+     // Dudukan monitor modern.
+    pcBox(0.16, 0.38, 0.17, casing, x, 1.25, z, data, false);
+    pcBox(0.72, 0.08, 0.35, casing, x, 1.02, z, data);
+
+    // CPU modern dengan aksen lampu berwarna.
+    addTower(x + 1.22, z, face, data, 0x202630, 0.56, 1.05, 0.72);
+    
+     // Aksen cahaya pada bagian depan CPU.
+    pcBox(
+      0.045, 0.66, 0.025,
+      material(0x7b58ff, 0.25),
+      x + 1.22,
+      1.54,
+      z + face * 0.385,
+      data,
+      false
+    );
+
+    addKeyboard(x, z, face, 1.05, data, 0x343a46);
+  }
+
+  else if (type === 'modern') {
     // OBJEK 5: komputer modern.
     const casing = material(0x252a33, 0.35);
     const depth = 0.12;
